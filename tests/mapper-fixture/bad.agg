@@ -1,0 +1,4 @@
+{
+  "model": "AggUser",
+  "pipeline": [{ "$match": { "nmae": "Ada" } }]
+}

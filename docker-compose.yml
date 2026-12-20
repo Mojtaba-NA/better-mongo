@@ -1,0 +1,21 @@
+# Local MongoDB Atlas Local for tests and the playground.
+#   pnpm db:up       MongoDB Atlas Local 8.3 on 127.0.0.1:27028
+# Atlas Local is a single-node replica set, so transactions work on this port.
+# Ports avoid the other local projects: 27017 block-bet/barname-chie,
+# 27018 tash-cafe, 27027 strada, 27217 hunchy.
+services:
+  mongo:
+    image: mongodb/mongodb-atlas-local:8.3
+    hostname: mongodb
+    container_name: strict-mongo-db
+    ports:
+      - "127.0.0.1:27028:27017"
+    volumes:
+      - atlas-data:/data/db
+      - atlas-configdb:/data/configdb
+      - atlas-mongot:/data/mongot
+
+volumes:
+  atlas-data:
+  atlas-configdb:
+  atlas-mongot:

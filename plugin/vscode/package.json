@@ -1,0 +1,19 @@
+{
+  "name": "strict-mongo-vscode",
+  "displayName": "strict-mongo",
+  "description": "Walker-depth diagnostics, hover, and completions for inline strict-mongo aggregate pipelines.",
+  "version": "0.1.0",
+  "publisher": "strict-mongo",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "onLanguage:typescript",
+    "onLanguage:typescriptreact"
+  ],
+  "main": "./extension.cjs",
+  "contributes": {}
+}

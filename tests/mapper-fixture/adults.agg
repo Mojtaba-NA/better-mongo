@@ -1,0 +1,22 @@
+{
+  "model": "AggUser",
+  "pipeline": [
+    { "$match": { "age": { "$gte": 18 } } },
+    {
+      "$lookup": {
+        "from": "AggOrg",
+        "localField": "orgId",
+        "foreignField": "_id",
+        "as": "org"
+      }
+    },
+    { "$unwind": "$org" },
+    {
+      "$project": {
+        "name": 1,
+        "orgName": "$org.name",
+        "label": { "$cond": [{ "$gte": ["$age", 18] }, "adult", "minor"] }
+      }
+    }
+  ]
+}

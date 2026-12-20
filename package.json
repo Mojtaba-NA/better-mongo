@@ -1,0 +1,121 @@
+{
+  "name": "strict-mongo",
+  "version": "0.1.0",
+  "description": "Typesafe, schema-first layer over MongoDB. One definition derives document, insert, update, read, and aggregation types. Driver-agnostic core with an optional Mongoose facade.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./mongoose": {
+      "types": "./dist/mongoose.d.ts",
+      "import": "./dist/mongoose.js",
+      "require": "./dist/mongoose.cjs"
+    },
+    "./register": "./dist/agg-register.js",
+    "./check": {
+      "types": "./dist/inline-project.d.ts",
+      "import": "./dist/inline-project.js"
+    },
+    "./check-session": {
+      "types": "./dist/inline-session.d.ts",
+      "import": "./dist/inline-session.js"
+    }
+  },
+  "bin": {
+    "strict-mongo-check": "./dist/inline-cli.js"
+  },
+  "typescript": {
+    "contentMapper": {
+      "exec": [
+        "node",
+        "./dist/mapper-server.js"
+      ],
+      "extensions": [
+        ".agg"
+      ],
+      "dynamicConfig": true
+    }
+  },
+  "files": [
+    "dist",
+    "plugin"
+  ],
+  "scripts": {
+    "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && tsup && tsc -p tsconfig.dts.json && node scripts/rewrite-dts-extensions.mjs",
+    "playground": "node playground/main.ts",
+    "playground:scratch": "node playground/scratch.ts",
+    "db:up": "docker compose up -d --wait",
+    "db:down": "docker compose down",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --project unit",
+    "test:mapper": "node tests/mapper-smoke.mjs",
+    "test:inline": "vitest run tests/inline-check.test.ts",
+    "test:integration": "vitest run --project integration",
+    "test:all": "vitest run",
+    "prepublishOnly": "pnpm run typecheck && pnpm run build && pnpm run test && pnpm run test:mapper"
+  },
+  "keywords": [
+    "mongoose",
+    "mongodb",
+    "typescript",
+    "typesafe",
+    "odm",
+    "schema",
+    "aggregation"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Mojtaba-NA/strict-mongo.git"
+  },
+  "homepage": "https://github.com/Mojtaba-NA/strict-mongo#readme",
+  "bugs": {
+    "url": "https://github.com/Mojtaba-NA/strict-mongo/issues"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "26.15.1",
+      "onFail": "download"
+    }
+  },
+  "peerDependencies": {
+    "mongodb": "^7.0.0",
+    "mongoose": "^9.0.0",
+    "typescript": ">=7.1.0"
+  },
+  "peerDependenciesMeta": {
+    "mongodb": {
+      "optional": true
+    },
+    "mongoose": {
+      "optional": true
+    },
+    "typescript": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
+    "@types/node": "^26.6.12",
+    "mongodb": "^7.10.1",
+    "mongoose": "^9.0.0",
+    "tsup": "^9.0.0",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  },
+  "dependencies": {
+    "bson": "^7.4.0"
+  }
+}
